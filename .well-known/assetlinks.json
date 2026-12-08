@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cz.enycat.ohnostroj",
+      "sha256_cert_fingerprints": [
+        "F5:FD:0A:29:82:78:6D:E7:68:24:40:48:EC:E3:4B:91:35:9E:3A:C6:8D:EB:95:96:8A:24:21:28:A4:CC:AD:3B",
+        "96:68:6F:79:EA:E7:57:F7:94:E2:D8:90:EA:76:95:63:DC:14:8F:62:50:67:22:D2:3C:A5:1E:F9:EA:B1:E0:F1"
+      ]
+    }
+  }
+]

@@ -4,11 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>oukydouky — Independent Mobile Games</title>
-  <meta name="description" content="Independent mobile game studio oukydouky. Arcade, physics, and strategy games for Android on Google Play.">
+  <meta name="description" content="Independent mobile game studio oukydouky. Casual, arcade and puzzle games for Android on Google Play: Pocket Fireworks, Hill Smash and TrueSlice.">
+  <meta property="og:title" content="oukydouky — Independent Mobile Games">
+  <meta property="og:description" content="Casual, arcade and puzzle games for Android on Google Play.">
+  <meta property="og:url" content="https://oukydouky1821.github.io/">
+  <link rel="icon" href="assets/icon_trueslice.webp" type="image/webp">
   <style>
     :root {
       --bg: #0e1116;
       --surface: #161b22;
+      --surface-2: #1c222b;
       --border: #2a313c;
       --text: #e6edf3;
       --muted: #8b949e;
@@ -16,6 +21,7 @@
       --accent-hover: #e5bd67;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
@@ -24,117 +30,189 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 32px 20px;
     }
-    main {
-      width: 100%;
-      max-width: 640px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 40px 36px;
-    }
-    .brand {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-    .tagline {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 28px;
-    }
-    .cta {
-      display: inline-block;
-      background: var(--accent);
-      color: #0e1116;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 12px 22px;
-      border-radius: 8px;
-      transition: background 0.15s ease;
-      margin-bottom: 32px;
-    }
-    .cta:hover { background: var(--accent-hover); }
-    h2 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-    ul {
-      list-style: none;
-      border-top: 1px solid var(--border);
-      margin-bottom: 28px;
-    }
-    li {
+    a { color: inherit; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header.top {
       border-bottom: 1px solid var(--border);
-      padding: 12px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      background: rgba(14, 17, 22, 0.92);
+      position: sticky; top: 0; z-index: 5;
+      backdrop-filter: blur(6px);
     }
-    li a {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 500;
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; text-decoration: none; }
+    nav { display: flex; gap: 22px; font-size: 0.95rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--text); }
+
+    .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--border); }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 14px; }
+    .hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 620px; margin-bottom: 30px; }
+    .btn {
+      display: inline-block; background: var(--accent); color: #0e1116; font-weight: 600;
+      text-decoration: none; padding: 12px 22px; border-radius: 8px; transition: background 0.15s ease;
     }
-    li a:hover { color: var(--accent); }
-    .meta {
-      color: var(--muted);
-      font-size: 0.9rem;
+    .btn:hover { background: var(--accent-hover); }
+    .btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.small { padding: 9px 16px; font-size: 0.92rem; }
+
+    section { padding: 56px 0; }
+    h2.section-title {
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 24px;
     }
-    footer {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.9rem;
-      color: var(--muted);
+
+    .games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column;
     }
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
+    .card .shot { background: #0a0c10; display: flex; align-items: center; justify-content: center; padding: 18px 18px 0; }
+    .card .shot img { width: 100%; max-width: 250px; height: auto; border-radius: 10px 10px 0 0; display: block; }
+    .card .shot.land { padding: 18px; }
+    .card .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .card .head { display: flex; align-items: center; gap: 14px; }
+    .card .head img { width: 56px; height: 56px; border-radius: 13px; }
+    .card h3 { font-size: 1.15rem; line-height: 1.25; }
+    .card .genre { color: var(--muted); font-size: 0.85rem; }
+    .card p.pitch { color: #c9d1d9; font-size: 0.96rem; flex: 1; }
+    .card .actions { display: flex; }
+
+    .upcoming { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .soon {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+      display: flex; align-items: center; gap: 14px;
     }
+    .soon img { width: 52px; height: 52px; border-radius: 12px; }
+    .soon h3 { font-size: 1rem; line-height: 1.25; }
+    .badge {
+      display: inline-block; margin-top: 4px; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid rgba(212, 168, 79, 0.45); border-radius: 999px; padding: 1px 9px;
+    }
+    .note { color: var(--muted); font-size: 0.92rem; margin-top: 18px; }
+
+    .about { border-top: 1px solid var(--border); }
+    .about p { color: #c9d1d9; max-width: 720px; }
+
+    footer { margin-top: auto; border-top: 1px solid var(--border); padding: 26px 0; color: var(--muted); font-size: 0.9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: space-between; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 18px; }
+    footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--text); }
-    @media (max-width: 480px) {
-      main { padding: 28px 22px; }
-      .brand { font-size: 1.65rem; }
+
+    @media (max-width: 900px) {
+      .games { grid-template-columns: 1fr; }
+      .card { flex-direction: row; }
+      .card .shot, .card .shot.land { width: 40%; padding: 16px; align-items: center; }
+      .card .shot img { border-radius: 8px; }
+      .upcoming { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .card { flex-direction: column; }
+      .card .shot, .card .shot.land { width: 100%; padding: 16px 16px 0; }
+      .card .shot img { max-width: 230px; }
+      .upcoming { grid-template-columns: 1fr; }
+      nav { gap: 14px; font-size: 0.88rem; }
+      .hero { padding: 48px 0 40px; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1 class="brand">oukydouky</h1>
-    <p class="tagline">Independent mobile games for Android.</p>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#top">oukydouky</a>
+      <nav aria-label="Main">
+        <a href="#games">Games</a>
+        <a href="#upcoming">Upcoming</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
 
-    <a class="cta" href="https://play.google.com/store/apps/dev?id=4960574025597362535" target="_blank" rel="noopener">
-      View Games on Google Play
-    </a>
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <h1>oukydouky</h1>
+        <p class="lead">Independent mobile games for Android. Casual, arcade and puzzle games that are free to play and work offline.</p>
+        <a class="btn" href="https://play.google.com/store/apps/developer?id=oukydouky" target="_blank" rel="noopener">View Games on Google Play</a>
+      </div>
+    </div>
 
-    <h2>Featured Titles</h2>
-    <ul>
-      <li>
-        <a href="https://play.google.com/store/apps/details?id=cz.enycat.kopecrush" target="_blank" rel="noopener">Hill Smash</a>
-        <span class="meta">Android</span>
-      </li>
-      <li>
-        <a href="https://play.google.com/store/apps/details?id=cz.enycat.ohnostroj" target="_blank" rel="noopener">Pocket Fireworks</a>
-        <span class="meta">Android</span>
-      </li>
-    </ul>
+    <section id="games">
+      <div class="wrap">
+        <h2 class="section-title">Available on Google Play</h2>
+        <div class="games">
+          <article class="card">
+            <div class="shot"><img src="assets/shot_pocket_fireworks.webp" width="540" height="960" alt="Pocket Fireworks gameplay: cosmic fireworks combo" loading="lazy"></div>
+            <div class="body">
+              <div class="head">
+                <img src="assets/icon_pocket_fireworks.webp" width="192" height="192" alt="Pocket Fireworks icon">
+                <div><h3>Pocket Fireworks</h3><div class="genre">Arcade · Fireworks</div></div>
+              </div>
+              <p class="pitch">A relaxing fireworks game: tap the sky, chain the bursts and light up the night across 100 fairy-tale worlds.</p>
+              <div class="actions"><a class="btn small" href="https://play.google.com/store/apps/details?id=cz.enycat.ohnostroj" target="_blank" rel="noopener">Get it on Google Play</a></div>
+            </div>
+          </article>
 
-    <footer>
-      <a href="https://sites.google.com/view/pp-oukydouky/domovsk%C3%A1-str%C3%A1nka" target="_blank" rel="noopener">Privacy Policy</a>
-      <a href="https://sites.google.com/view/oukydouky-terms-of-use/domovsk%C3%A1-str%C3%A1nka" target="_blank" rel="noopener">Terms of Use</a>
-      <a href="/app-ads.txt">app-ads.txt</a>
-      <a href="mailto:mir.sam@seznam.cz">Contact</a>
-    </footer>
+          <article class="card">
+            <div class="shot"><img src="assets/shot_hill_smash.webp" width="540" height="960" alt="Hill Smash gameplay" loading="lazy"></div>
+            <div class="body">
+              <div class="head">
+                <img src="assets/icon_hill_smash.webp" width="192" height="192" alt="Hill Smash icon">
+                <div><h3>Hill Smash</h3><div class="genre">Casual · Ball rolling</div></div>
+              </div>
+              <p class="pitch">Roll, jump and fly with simple one-finger controls through 5,000 levels in 50 worlds, with bosses, skins and a track builder.</p>
+              <div class="actions"><a class="btn small" href="https://play.google.com/store/apps/details?id=cz.enycat.kopecrush" target="_blank" rel="noopener">Get it on Google Play</a></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="shot"><img src="assets/shot_trueslice_121.webp" width="540" height="960" alt="TrueSlice gameplay: fever shatter of a crystal" loading="lazy"></div>
+            <div class="body">
+              <div class="head">
+                <img src="assets/icon_trueslice.webp" width="192" height="192" alt="TrueSlice icon">
+                <div><h3>TrueSlice</h3><div class="genre">Puzzle · Precision</div></div>
+              </div>
+              <p class="pitch">Slice crystals exactly in half with a laser blade. A relaxing precision puzzle with hundreds of hand-designed levels, bosses and a fever shatter.</p>
+              <div class="actions"><a class="btn small" href="https://play.google.com/store/apps/details?id=cz.enycat.laserslice" target="_blank" rel="noopener">Get it on Google Play</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="upcoming" style="padding-top: 0;">
+      <div class="wrap">
+        <h2 class="section-title">Upcoming &amp; in testing</h2>
+        <div class="upcoming">
+          <div class="soon"><img src="assets/icon_body_guard.webp" width="192" height="192" alt="Body Guard: Nano Rescue icon" loading="lazy"><div><h3>Body Guard: Nano Rescue</h3><span class="badge">In testing</span></div></div>
+          <div class="soon"><img src="assets/icon_bio_swarm.webp" width="192" height="192" alt="Bio-Swarm icon" loading="lazy"><div><h3>Bio-Swarm</h3><span class="badge">In testing</span></div></div>
+          <div class="soon"><img src="assets/icon_two_thumb_siege.webp" width="192" height="192" alt="Two-Thumb Siege icon" loading="lazy"><div><h3>Two-Thumb Siege</h3><span class="badge">In testing</span></div></div>
+          <div class="soon"><img src="assets/icon_life_evolution.webp" width="192" height="192" alt="Life Evolution icon" loading="lazy"><div><h3>Life Evolution</h3><span class="badge">In testing</span></div></div>
+        </div>
+        <p class="note">These games are being tested and will appear on Google Play when they are released.</p>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="wrap">
+        <h2 class="section-title">About</h2>
+        <p>oukydouky is an independent developer of mobile games for Android. Every game is designed to be playable offline, with optional ads and purchases.</p>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 oukydouky</span>
+      <div class="links">
+        <a href="https://play.google.com/store/apps/developer?id=oukydouky" target="_blank" rel="noopener">Google Play</a>
+        <a href="https://sites.google.com/view/pp-oukydouky/domovsk%C3%A1-str%C3%A1nka" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://sites.google.com/view/oukydouky-terms-of-use/domovsk%C3%A1-str%C3%A1nka" target="_blank" rel="noopener">Terms of Use</a>
+        <a href="/app-ads.txt">app-ads.txt</a>
+        <a href="mailto:mir.sam@seznam.cz">Contact</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
